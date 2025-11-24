@@ -1,0 +1,115 @@
+<div class="page-container">
+
+  <!-- Header -->
+  <div class="page-header fade-in">
+    <div class="header-content">
+      <button class="back-btn" (click)="goBack()">
+        <span class="material-icons">arrow_back</span> Back
+      </button>
+      <h1>Bid Details</h1>
+    </div>
+    <div class="rfq-ref" *ngIf="rfq">
+      REF: {{ rfq.rfqNumber }}
+    </div>
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="isLoading" class="loading-state fade-in">
+    <div class="spinner"></div>
+    <p>Retrieving details...</p>
+  </div>
+
+  <!-- Error -->
+  <div *ngIf="errorMsg" class="state-box error">
+    <span class="material-icons">error_outline</span>
+    <p>{{ errorMsg }}</p>
+  </div>
+
+  <!-- 
+     --- THE FIX IS HERE ---
+     We removed "&& myBid". Now, if the RFQ loads, we show the page.
+  -->
+  <div *ngIf="!isLoading && rfq" class="content-grid slide-up">
+    
+    <!-- Section 1: RFQ Summary (Always Visible) -->
+    <div class="info-card">
+      <div class="card-header">
+        <h2>Request Summary</h2>
+        <span class="status-badge" [ngClass]="rfq.status">{{ rfq.status }}</span>
+      </div>
+      
+      <div class="card-body">
+        <p class="description">{{ rfq.description }}</p>
+        
+        <div class="meta-grid">
+          <div class="meta-item">
+            <label>Deadline</label>
+            <span>{{ rfq.bidExpiryDate }}</span>
+          </div>
+          <div class="meta-item">
+             <label>Status</label>
+             <!-- Show nice text based on status -->
+             <span *ngIf="rfq.status === 'OPEN'" class="active-text">Active</span>
+             <span *ngIf="rfq.status !== 'OPEN'" class="closed-text">Closed</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 2: My Bid Performance -->
+    <!-- We moved the *ngIf="myBid" DOWN to here. -->
+    <div class="bid-card" *ngIf="myBid">
+      <div class="card-header">
+        <h2>My Submission</h2>
+        <span class="timestamp">Submitted: {{ myBid.submittedAt | date:'mediumDate' }}</span>
+      </div>
+
+      <div class="performance-grid">
+        
+        <!-- Rank Card -->
+        <div class="stat-box rank" [class.winner]="currentRank === 1">
+          <div class="icon">
+            <span class="material-icons" *ngIf="currentRank === 1">emoji_events</span>
+            <span class="material-icons" *ngIf="currentRank > 1">leaderboard</span>
+          </div>
+          <div class="stat-info">
+            <span class="label">Current Rank</span>
+            <span class="value">#{{ currentRank }} <small>of {{ totalBids }}</small></span>
+          </div>
+        </div>
+
+        <!-- Amount Card -->
+        <div class="stat-box amount">
+          <div class="icon"><span class="material-icons">attach_money</span></div>
+          <div class="stat-info">
+            <span class="label">Bid Amount</span>
+            <span class="value">${{ myBid.bidAmount | number:'1.2-2' }}</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="bid-status-footer">
+        <p *ngIf="currentRank === 1" class="text-success">
+          <span class="material-icons">thumb_up</span> You currently have the best price!
+        </p>
+        <p *ngIf="currentRank > 1" class="text-warning">
+          <span class="material-icons">trending_down</span> You are behind by {{ currentRank - 1 }} spot(s).
+        </p>
+      </div>
+
+    </div>
+    
+    <!-- Fallback: If we can't find the bid (e.g. backend bug) -->
+    <div class="bid-card" *ngIf="!myBid">
+      <div class="card-body">
+        <p class="text-muted">
+          <span class="material-icons" style="vertical-align: middle; margin-right: 5px;">info</span>
+          Could not load bid details. (Check console for JSON field name 'isMine' vs 'mine')
+        </p>
+      </div>
+    </div>
+
+  </div>
+
+</div>

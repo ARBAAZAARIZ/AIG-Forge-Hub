@@ -1,0 +1,39 @@
+/* This is the file: src/app/layout/layout.component.scss */
+
+:host {
+  display: block;
+}
+
+.layout-container {
+  display: flex;
+  flex-direction: row;
+  height: 100vh; /* Set the total height to the viewport */
+}
+
+.sidenav {
+  width: 260px;
+  flex-shrink: 0; /* Tell the sidenav "Don't ever shrink" */
+}
+
+.main-content {
+  flex: 1; /* This is a shortcut for "flex-grow: 1; flex-shrink: 1;"
+              It tells this column to "take up all remaining space" */
+  display: flex;
+  flex-direction: column;
+  
+  /* This is a CRITICAL line.
+     It "traps" the overflow, forcing the *child*
+     (.content-window) to be the one that scrolls. */
+  overflow: hidden;
+}
+
+app-header {
+  flex-shrink: 0; /* Tell the header "Don't shrink" */
+}
+
+.content-window {
+  flex: 1; /* Tell the "window" to take all remaining vertical space */
+  overflow-y: auto; /* Make ONLY this window scrollable */
+  padding: 2rem;
+  background-color: #f3f4f6;
+}

@@ -1,0 +1,72 @@
+<div class="details-container">
+  
+  <!-- Header / Back Button -->
+  <div class="header-row">
+    <button class="btn-back" (click)="goBack()">← Back to List</button>
+    <span class="status-badge" [ngClass]="rfqDetails?.status">{{ rfqDetails?.status }}</span>
+  </div>
+
+  <!-- RFQ Info Card -->
+  <div class="info-card" *ngIf="rfqDetails">
+    <h1>{{ rfqDetails.rfqNumber }}</h1>
+    <p class="desc">{{ rfqDetails.description }}</p>
+    
+    <div class="stats-grid">
+      <div class="stat">
+        <label>Expiry Date</label>
+        <span>{{ rfqDetails.bidExpiryDate }}</span>
+      </div>
+      <div class="stat">
+        <label>Total Bids</label>
+        <span>{{ bids.length }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bids Table -->
+  <div class="bids-section">
+    <h2>Received Bids (Cheapest First)</h2>
+    
+    <div *ngIf="isLoading" class="loading">Loading bids...</div>
+    
+    <div *ngIf="awardMessage" class="success-banner">{{ awardMessage }}</div>
+
+    <table class="bids-table" *ngIf="!isLoading">
+      <thead>
+        <tr>
+          <th>Rank</th>
+          <th>Vendor Name</th>
+          <th>Price</th>
+          <th>Delivery Date</th>
+          <th>Notes</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let bid of bids; let i = index" [class.winner]="bid.status === 'ACCEPTED'">
+          <td>#{{ i + 1 }}</td>
+          <td class="vendor-name">{{ bid.vendorName }}</td>
+          <td class="price">${{ bid.bidAmount | number:'1.2-2' }}</td>
+          <td>{{ bid.expectedDeliveryDate }}</td>
+          <td class="notes">{{ bid.notes }}</td>
+          <td>
+            <span class="bid-status" [ngClass]="bid.status">{{ bid.status }}</span>
+          </td>
+          <td>
+            <!-- Only show Award button if RFQ is OPEN and Bid is PENDING -->
+            <button *ngIf="rfqDetails.status === 'OPEN' && bid.status === 'PENDING'" 
+                    class="btn-award" 
+                    (click)="onAward(bid)">
+              Award Contract
+            </button>
+            <span *ngIf="bid.status === 'ACCEPTED'" class="winner-text">🏆 WINNER</span>
+          </td>
+        </tr>
+        <tr *ngIf="bids.length === 0">
+          <td colspan="7" style="text-align: center; padding: 2rem;">No bids received yet.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

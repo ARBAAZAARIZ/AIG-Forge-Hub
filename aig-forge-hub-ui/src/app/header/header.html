@@ -1,0 +1,32 @@
+<header class="header-container slide-down" *ngIf="currentUser$ | async as user">
+  
+  <!-- Left: Page Title -->
+  <div class="page-title">
+    <h2>Dashboard</h2>
+    <span class="breadcrumb">Overview</span>
+  </div>
+  
+  <!-- Right: User Profile & Actions -->
+  <div class="user-menu">
+    
+    <!-- User Info Pill -->
+    <div class="user-pill">
+      <div class="user-avatar">
+        {{ user.sub.charAt(0) | uppercase }}
+      </div>
+      <div class="user-details">
+        <span class="username">{{ user.sub }}</span>
+        <span class="role-label">{{ user.role.replace('ROLE_', '') }}</span>
+      </div>
+    </div>
+
+    <!-- Divider -->
+    <div class="divider"></div>
+    
+    <!-- Logout Button -->
+    <button class="logout-btn" (click)="logout()" title="Sign Out">
+      <span class="material-icons">logout</span>
+    </button>
+
+  </div>
+</header>

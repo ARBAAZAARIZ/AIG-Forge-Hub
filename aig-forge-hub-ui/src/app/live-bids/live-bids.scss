@@ -1,0 +1,605 @@
+// This is the file: src/app/live-bids/live-bids.component.scss
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap');
+
+/* --- COLOR VARIABLES --- */
+$color-bg: #F9F8F6;
+$color-card-bg: #FFFFFF;
+$color-hover: #EFE9E3;
+$color-border: #D9CFC7;
+$color-accent: #C9B59C;
+$color-text-main: #2c2c2c;
+$color-text-muted: #888888;
+$color-success: #10b981;
+$color-error: #ef4444;
+$color-warning: #f59e0b;
+
+.page-container {
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  font-family: 'Outfit', sans-serif;
+  background: $color-bg;
+  min-height: 100vh;
+}
+
+/* --- HEADER --- */
+.page-header {
+  margin-bottom: 2rem;
+  
+  h1 {
+    font-size: 2rem;
+    color: $color-text-main;
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+  }
+  
+  p {
+    color: $color-text-muted;
+    font-size: 1.1rem;
+  }
+}
+
+/* --- LOADING STATE --- */
+.loading-state {
+  text-align: center;
+  padding: 4rem;
+  color: $color-text-muted;
+  
+  .spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid $color-border;
+    border-top: 3px solid $color-accent;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 1rem;
+  }
+}
+
+/* --- ERROR STATE --- */
+.error-state {
+  text-align: center;
+  padding: 3rem;
+  background: rgba($color-error, 0.05);
+  border: 1px solid rgba($color-error, 0.2);
+  border-radius: 8px;
+  color: $color-error;
+  
+  .material-icons {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+  }
+  
+  p {
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+  }
+  
+  .btn-retry {
+    background: $color-error;
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    
+    &:hover {
+      background: darken($color-error, 10%);
+    }
+  }
+}
+
+/* --- EMPTY STATE --- */
+.empty-state {
+  text-align: center;
+  padding: 4rem 2rem;
+  color: $color-text-muted;
+  
+  .material-icons {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    opacity: 0.5;
+  }
+  
+  h3 {
+    color: $color-text-main;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+  }
+}
+
+/* --- RFQ LIST --- */
+.rfq-list {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  overflow: hidden;
+}
+
+.list-header {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr 1fr;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  background: $color-hover;
+  font-weight: 600;
+  color: $color-text-main;
+  border-bottom: 1px solid $color-border;
+}
+
+/* --- RFQ ITEMS --- */
+.rfq-item-container {
+  border-bottom: 1px solid $color-border;
+  
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.rfq-row {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr 1fr;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  align-items: center;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  
+  &:hover {
+    background: rgba($color-hover, 0.5);
+  }
+  
+  &.expanded {
+    background: rgba($color-accent, 0.05);
+    border-bottom: 2px solid $color-accent;
+  }
+  
+  .rfq-num {
+    font-weight: 600;
+    color: $color-text-main;
+  }
+  
+  .desc {
+    color: $color-text-main;
+  }
+}
+
+.status-pill {
+  padding: 0.4rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  
+  &.active, &.open {
+    background: rgba($color-success, 0.1);
+    color: darken($color-success, 20%);
+  }
+  
+  &.pending {
+    background: rgba($color-warning, 0.1);
+    color: darken($color-warning, 20%);
+  }
+  
+  &.closed, &.expired {
+    background: rgba($color-error, 0.1);
+    color: darken($color-error, 20%);
+  }
+}
+
+.btn-show {
+  background: $color-accent;
+  color: $color-text-main;
+  border: none;
+  padding: 0.6rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s;
+  
+  &:hover:not(:disabled) {
+    background: darken($color-accent, 10%);
+    transform: translateY(-1px);
+  }
+  
+  &:disabled {
+    background: $color-border;
+    cursor: not-allowed;
+    opacity: 0.7;
+  }
+}
+
+/* --- BIDS DROPDOWN --- */
+.bids-dropdown {
+  background: rgba($color-hover, 0.3);
+  padding: 1.5rem;
+  border-top: 1px solid $color-border;
+  animation: slideDown 0.3s ease-out;
+}
+
+.loading-bids, .bids-error {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  justify-content: center;
+  
+  .small-spinner {
+    width: 20px;
+    height: 20px;
+    border: 2px solid $color-border;
+    border-top: 2px solid $color-accent;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+  }
+}
+
+.bids-error {
+  background: rgba($color-error, 0.05);
+  border: 1px solid rgba($color-error, 0.2);
+  border-radius: 6px;
+  color: $color-error;
+  
+  .btn-retry-small {
+    background: $color-error;
+    color: white;
+    border: none;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    
+    &:hover {
+      background: darken($color-error, 10%);
+    }
+  }
+}
+
+.dropdown-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  
+  h3 {
+    margin: 0;
+    color: $color-text-main;
+    font-size: 1.1rem;
+  }
+}
+
+.btn-bid-more {
+  background: $color-success;
+  color: white;
+  border: none;
+  padding: 0.6rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  
+  &:hover {
+    background: darken($color-success, 10%);
+  }
+}
+
+/* --- BIDS TABLE --- */
+.bids-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  
+  th {
+    background: $color-hover;
+    padding: 1rem;
+    text-align: left;
+    font-weight: 600;
+    color: $color-text-main;
+    border-bottom: 1px solid $color-border;
+  }
+  
+  td {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid rgba($color-border, 0.5);
+  }
+  
+  tr:last-child td {
+    border-bottom: none;
+  }
+}
+
+.bid-row {
+  transition: background-color 0.2s;
+  
+  &:hover {
+    background: rgba($color-hover, 0.3);
+  }
+  
+  &.my-bid {
+    background: rgba($color-success, 0.1);
+    font-weight: 600;
+  }
+  
+  &.winning {
+    background: rgba($color-accent, 0.1);
+  }
+  
+  .rank {
+    font-weight: 600;
+    color: $color-text-main;
+  }
+  
+  .bidder {
+    .me-badge {
+      background: $color-success;
+      color: white;
+      padding: 0.1rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.7rem;
+      margin-left: 0.5rem;
+    }
+  }
+  
+  .amount {
+    font-weight: 600;
+    color: $color-text-main;
+  }
+  
+  .time {
+    color: $color-text-muted;
+    font-size: 0.9rem;
+  }
+}
+
+.no-bids {
+  text-align: center;
+  padding: 2rem;
+  color: $color-text-muted;
+  
+  .material-icons {
+    display: block;
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+    opacity: 0.5;
+  }
+}
+
+/* --- MODAL STYLES --- */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.modal-content {
+  background: white;
+  width: 90%;
+  max-width: 500px;
+  border-radius: 8px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  animation: scaleIn 0.2s ease-out;
+}
+
+.modal-header {
+  padding: 1.5rem;
+  border-bottom: 1px solid $color-border;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  
+  h2 {
+    margin: 0;
+    color: $color-text-main;
+    font-size: 1.25rem;
+  }
+  
+  .close-btn {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: $color-text-muted;
+    
+    &:hover {
+      color: $color-text-main;
+    }
+  }
+}
+
+.modal-form {
+  padding: 1.5rem;
+}
+
+.input-group {
+  margin-bottom: 1.5rem;
+  
+  label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: $color-text-main;
+  }
+  
+  input, textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid $color-border;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 1rem;
+    
+    &:focus {
+      outline: none;
+      border-color: $color-accent;
+      box-shadow: 0 0 0 2px rgba($color-accent, 0.2);
+    }
+    
+    &.error {
+      border-color: $color-error;
+      box-shadow: 0 0 0 2px rgba($color-error, 0.2);
+    }
+  }
+  
+  textarea {
+    resize: vertical;
+    min-height: 80px;
+  }
+  
+  .error-message {
+    color: $color-error;
+    font-size: 0.8rem;
+    margin-top: 0.25rem;
+  }
+}
+
+.modal-message {
+  padding: 0.75rem;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+  font-weight: 500;
+  
+  &.success {
+    background: rgba($color-success, 0.1);
+    color: darken($color-success, 20%);
+    border: 1px solid rgba($color-success, 0.2);
+  }
+  
+  &.error {
+    background: rgba($color-error, 0.1);
+    color: darken($color-error, 20%);
+    border: 1px solid rgba($color-error, 0.2);
+  }
+}
+
+.modal-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+  
+  button {
+    padding: 0.75rem 1.5rem;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+  }
+  
+  .btn-cancel {
+    background: $color-border;
+    color: $color-text-main;
+    
+    &:hover {
+      background: darken($color-border, 10%);
+    }
+  }
+  
+  .btn-submit {
+    background: $color-accent;
+    color: $color-text-main;
+    
+    &:hover:not(:disabled) {
+      background: darken($color-accent, 10%);
+    }
+    
+    &:disabled {
+      background: $color-border;
+      cursor: not-allowed;
+      opacity: 0.7;
+    }
+  }
+}
+
+/* --- ANIMATIONS --- */
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    max-height: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    max-height: 1000px;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* --- RESPONSIVE DESIGN --- */
+@media (max-width: 768px) {
+  .page-container {
+    padding: 1rem;
+  }
+  
+  .list-header, .rfq-row {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+  }
+  
+  .rfq-row .desc {
+    grid-column: 1 / -1;
+  }
+  
+  .dropdown-header {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+  
+  .bids-table {
+    font-size: 0.9rem;
+    
+    th, td {
+      padding: 0.5rem;
+    }
+  }
+  
+  .modal-content {
+    width: 95%;
+    margin: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .rfq-row, .list-header {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  
+  .bids-table {
+    display: block;
+    overflow-x: auto;
+  }
+}

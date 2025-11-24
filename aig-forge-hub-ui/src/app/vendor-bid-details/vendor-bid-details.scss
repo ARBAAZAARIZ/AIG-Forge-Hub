@@ -1,0 +1,156 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700&display=swap');
+
+$bg-color: #F9F8F6;
+$card-bg: #FFFFFF;
+$primary: #2c2c2c;
+$accent: #C9B59C;
+$text-muted: #888888;
+$border: #D9CFC7;
+$success: #10b981;
+$warning: #f59e0b;
+
+:host {
+  display: block;
+  font-family: 'Outfit', sans-serif;
+  background-color: $bg-color;
+  min-height: 100vh;
+  padding-bottom: 4rem;
+}
+
+.page-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+/* --- Header --- */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+
+  .header-content {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    
+    h1 { font-size: 2rem; font-weight: 700; color: $primary; margin: 0; }
+  }
+
+  .back-btn {
+    display: flex; align-items: center; gap: 0.5rem;
+    background: white; border: 1px solid $border;
+    padding: 0.5rem 1rem; border-radius: 8px;
+    cursor: pointer; color: $text-muted; font-weight: 600;
+    transition: all 0.2s;
+    
+    &:hover { border-color: $primary; color: $primary; transform: translateX(-2px); }
+    .material-icons { font-size: 1.2rem; }
+  }
+
+  .rfq-ref {
+    font-weight: 700; color: $accent; letter-spacing: 1px;
+    background: white; padding: 0.5rem 1rem; border-radius: 8px;
+    border: 1px solid $border;
+  }
+}
+
+/* --- Content Grid --- */
+.content-grid {
+  display: grid;
+  gap: 2rem;
+  animation: slideUp 0.5s ease forwards;
+}
+
+/* --- Info Card --- */
+.info-card {
+  background: $card-bg; border-radius: 16px; padding: 2rem;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+  border-left: 5px solid $primary;
+}
+
+.card-header {
+  display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;
+  h2 { margin: 0; font-size: 1.25rem; color: $primary; }
+  
+  .timestamp { font-size: 0.9rem; color: $text-muted; }
+  
+  .status-badge {
+    padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.75rem; font-weight: 700;
+    &.OPEN { background: rgba($success, 0.1); color: $success; }
+  }
+}
+
+.description { font-size: 1.1rem; color: #4b5563; line-height: 1.6; margin-bottom: 2rem; }
+
+.meta-grid {
+  display: flex; gap: 3rem; border-top: 1px solid #f3f4f6; padding-top: 1.5rem;
+  .meta-item {
+    display: flex; flex-direction: column; gap: 0.25rem;
+    label { font-size: 0.75rem; text-transform: uppercase; color: $text-muted; font-weight: 700; }
+    span { font-size: 1.1rem; font-weight: 600; color: $primary; }
+    .active-text { color: $success; }
+  }
+}
+
+/* --- Bid Performance Card --- */
+.bid-card {
+  background: $card-bg; border-radius: 16px; padding: 2rem;
+  box-shadow: 0 10px 40px -10px rgba(201, 181, 156, 0.25);
+  border: 1px solid white;
+}
+
+.performance-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;
+}
+
+.stat-box {
+  background: #f9fafb; border-radius: 12px; padding: 1.5rem;
+  display: flex; align-items: center; gap: 1rem;
+  border: 1px solid $border;
+  
+  .icon {
+    width: 48px; height: 48px; border-radius: 50%; background: white;
+    display: flex; justify-content: center; align-items: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    .material-icons { font-size: 1.5rem; color: $primary; }
+  }
+  
+  .stat-info {
+    display: flex; flex-direction: column;
+    .label { font-size: 0.8rem; color: $text-muted; font-weight: 600; text-transform: uppercase; }
+    .value { font-size: 1.75rem; font-weight: 800; color: $primary; line-height: 1; }
+    small { font-size: 0.9rem; color: $text-muted; font-weight: 500; }
+  }
+  
+  /* Rank 1 styling */
+  &.rank.winner {
+    background: rgba($success, 0.05); border-color: $success;
+    .icon { color: $success; }
+    .value { color: $success; }
+  }
+}
+
+.bid-status-footer {
+  margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid #f3f4f6;
+  
+  p { 
+    display: flex; align-items: center; gap: 0.5rem; font-weight: 600; margin: 0;
+    &.text-success { color: $success; }
+    &.text-warning { color: $warning; }
+  }
+}
+
+/* --- Loader --- */
+.loading-state {
+  text-align: center; padding: 4rem;
+  .spinner {
+    width: 40px; height: 40px; margin: 0 auto 1rem;
+    border: 3px solid $border; border-top-color: $accent;
+    border-radius: 50%; animation: spin 1s linear infinite;
+  }
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }

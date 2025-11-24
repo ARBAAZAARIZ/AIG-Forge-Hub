@@ -1,0 +1,482 @@
+.details-container {
+  padding: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  font-family: 'Outfit', sans-serif;
+  background: #F9F8F6;
+  min-height: 100vh;
+}
+
+/* --- HEADER ROW --- */
+.header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid #D9CFC7;
+}
+
+.btn-back {
+  background: #C9B59C;
+  color: #2c2c2c;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  
+  &:hover {
+    background: darken(#C9B59C, 10%);
+    transform: translateX(-3px);
+  }
+}
+
+.status-badge {
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  
+  &.OPEN {
+    background: rgba(16, 185, 129, 0.15);
+    color: darken(#10b981, 20%);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+  }
+  
+  &.AWARDED, &.ACCEPTED {
+    background: rgba(201, 181, 156, 0.2);
+    color: darken(#C9B59C, 30%);
+    border: 1px solid rgba(201, 181, 156, 0.4);
+  }
+  
+  &.CLOSED, &.EXPIRED {
+    background: rgba(239, 68, 68, 0.15);
+    color: darken(#ef4444, 20%);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+  }
+}
+
+/* --- INFO CARD --- */
+.info-card {
+  background: #FFFFFF;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px -5px rgba(201, 181, 156, 0.2);
+  border: 1px solid #D9CFC7;
+  margin-bottom: 2rem;
+  animation: fadeInUp 0.6s ease-out;
+
+  h1 {
+    font-size: 2rem;
+    color: #2c2c2c;
+    margin-bottom: 1rem;
+    font-weight: 700;
+  }
+
+  .desc {
+    color: #888888;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid #EFE9E3;
+  }
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+
+    label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #888888;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    span {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #2c2c2c;
+      
+      &:nth-child(2) {
+        color: #C9B59C;
+      }
+    }
+  }
+}
+
+/* --- BIDS SECTION --- */
+.bids-section {
+  background: #FFFFFF;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px -5px rgba(201, 181, 156, 0.2);
+  border: 1px solid #D9CFC7;
+  animation: fadeInUp 0.6s ease-out 0.1s both;
+
+  h2 {
+    font-size: 1.5rem;
+    color: #2c2c2c;
+    margin-bottom: 1.5rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    
+    &::before {
+      content: "📋";
+      font-size: 1.25rem;
+    }
+  }
+}
+
+.loading {
+  text-align: center;
+  padding: 3rem;
+  color: #888888;
+  font-size: 1.1rem;
+  
+  &::before {
+    content: "";
+    display: block;
+    width: 40px;
+    height: 40px;
+    border: 3px solid #D9CFC7;
+    border-top: 3px solid #C9B59C;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 1rem;
+  }
+}
+
+.success-banner {
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  color: darken(#10b981, 20%);
+  padding: 1rem 1.5rem;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  animation: slideIn 0.5s ease-out;
+  
+  &::before {
+    content: "✅";
+  }
+}
+
+/* --- BIDS TABLE --- */
+.bids-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #FFFFFF;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+
+  thead {
+    background: #EFE9E3;
+    
+    th {
+      padding: 1.25rem 1rem;
+      text-align: left;
+      font-weight: 600;
+      color: #2c2c2c;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      letter-spacing: 0.5px;
+      border-bottom: 2px solid #D9CFC7;
+      
+      &:first-child {
+        padding-left: 1.5rem;
+      }
+      
+      &:last-child {
+        padding-right: 1.5rem;
+      }
+    }
+  }
+
+  tbody {
+    tr {
+      transition: all 0.3s ease;
+      border-bottom: 1px solid #EFE9E3;
+      
+      &:hover {
+        background: rgba(239, 233, 227, 0.3);
+      }
+      
+      &.winner {
+        background: rgba(201, 181, 156, 0.1);
+        border-left: 4px solid #C9B59C;
+        
+        td {
+          font-weight: 600;
+        }
+      }
+
+      td {
+        padding: 1.25rem 1rem;
+        color: #2c2c2c;
+        
+        &:first-child {
+          padding-left: 1.5rem;
+          font-weight: 700;
+          color: #C9B59C;
+        }
+        
+        &:last-child {
+          padding-right: 1.5rem;
+        }
+      }
+    }
+  }
+}
+
+.vendor-name {
+  font-weight: 600;
+  color: #2c2c2c;
+}
+
+.price {
+  font-weight: 700;
+  color: #C9B59C;
+  font-size: 1.1rem;
+}
+
+.notes {
+  color: #888888;
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bid-status {
+  padding: 0.4rem 0.8rem;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  
+  &.PENDING {
+    background: rgba(245, 158, 11, 0.15);
+    color: darken(#f59e0b, 25%);
+  }
+  
+  &.ACCEPTED {
+    background: rgba(16, 185, 129, 0.15);
+    color: darken(#10b981, 25%);
+  }
+  
+  &.REJECTED {
+    background: rgba(239, 68, 68, 0.15);
+    color: darken(#ef4444, 25%);
+  }
+}
+
+.btn-award {
+  background: linear-gradient(135deg, #C9B59C, darken(#C9B59C, 10%));
+  color: #2c2c2c;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 0.85rem;
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(201, 181, 156, 0.3);
+  }
+  
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+.winner-text {
+  color: #C9B59C;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  
+  &::before {
+    content: "🏆";
+  }
+}
+
+/* --- EMPTY STATE --- */
+.bids-table tbody tr:last-child td[colspan] {
+  text-align: center;
+  padding: 3rem 2rem;
+  color: #888888;
+  
+  &::before {
+    content: "📭";
+    font-size: 2rem;
+    display: block;
+    margin-bottom: 1rem;
+    opacity: 0.5;
+  }
+}
+
+/* --- ANIMATIONS --- */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* --- RESPONSIVE DESIGN --- */
+@media (max-width: 1024px) {
+  .details-container {
+    padding: 1.5rem;
+  }
+  
+  .bids-table {
+    display: block;
+    overflow-x: auto;
+    
+    thead, tbody, th, td, tr {
+      display: block;
+    }
+    
+    thead {
+      display: none;
+    }
+    
+    tbody tr {
+      margin-bottom: 1rem;
+      border: 1px solid #D9CFC7;
+      border-radius: 8px;
+      padding: 1rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      
+      &.winner {
+        border-left: 4px solid #C9B59C;
+      }
+      
+      td {
+        padding: 0.5rem;
+        border: none;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        
+        &::before {
+          content: attr(data-label);
+          font-weight: 600;
+          color: #888888;
+          text-transform: uppercase;
+          font-size: 0.75rem;
+          margin-right: 1rem;
+        }
+        
+        &:first-child, &:last-child {
+          padding: 0.5rem;
+        }
+      }
+    }
+  }
+  
+  // Add data labels for mobile
+  .bids-table tbody tr td:nth-child(1)::before { content: "Rank"; }
+  .bids-table tbody tr td:nth-child(2)::before { content: "Vendor"; }
+  .bids-table tbody tr td:nth-child(3)::before { content: "Price"; }
+  .bids-table tbody tr td:nth-child(4)::before { content: "Delivery"; }
+  .bids-table tbody tr td:nth-child(5)::before { content: "Notes"; }
+  .bids-table tbody tr td:nth-child(6)::before { content: "Status"; }
+  .bids-table tbody tr td:nth-child(7)::before { content: "Action"; }
+}
+
+@media (max-width: 768px) {
+  .details-container {
+    padding: 1rem;
+  }
+  
+  .header-row {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+  
+  .info-card {
+    padding: 1.5rem;
+    
+    h1 {
+      font-size: 1.5rem;
+    }
+  }
+  
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .bids-section {
+    padding: 1.5rem;
+    
+    h2 {
+      font-size: 1.25rem;
+    }
+  }
+  
+  .bids-table tbody tr {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .btn-back, .btn-award {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .status-badge {
+    align-self: stretch;
+    text-align: center;
+  }
+}

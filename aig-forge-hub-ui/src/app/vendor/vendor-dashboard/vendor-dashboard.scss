@@ -1,0 +1,761 @@
+// This is the file: src/app/vendor-dashboard/vendor-dashboard.component.scss
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap');
+
+/* --- COLOR VARIABLES --- */
+$color-bg: #F9F8F6;
+$color-card-bg: #FFFFFF;
+$color-hover: #EFE9E3;
+$color-border: #D9CFC7;
+$color-accent: #C9B59C;
+$color-text-main: #2c2c2c;
+$color-text-muted: #888888;
+$color-success: #10b981;
+$color-error: #ef4444;
+$color-warning: #f59e0b;
+
+/* --- MIXINS --- */
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin smooth-transition {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@mixin glass-effect {
+  background: rgba($color-card-bg, 0.95);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba($color-border, 0.3);
+}
+
+.dashboard-container {
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  font-family: 'Outfit', sans-serif;
+  background: linear-gradient(135deg, $color-bg 0%, lighten($color-hover, 2%) 100%);
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* --- ANIMATED BACKGROUND --- */
+.background-animation {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.floating-shapes {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+.shape {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba($color-accent, 0.03);
+  border: 1px solid rgba($color-accent, 0.05);
+  animation: floatShape 25s infinite ease-in-out;
+  
+  &.shape-1 {
+    width: 150px;
+    height: 150px;
+    top: 10%;
+    left: 5%;
+    animation-delay: 0s;
+  }
+  
+  &.shape-2 {
+    width: 120px;
+    height: 120px;
+    top: 70%;
+    left: 80%;
+    animation-delay: -8s;
+    animation-duration: 30s;
+  }
+  
+  &.shape-3 {
+    width: 100px;
+    height: 100px;
+    top: 30%;
+    left: 85%;
+    animation-delay: -15s;
+    animation-duration: 35s;
+  }
+  
+  &.shape-4 {
+    width: 130px;
+    height: 130px;
+    top: 80%;
+    left: 10%;
+    animation-delay: -20s;
+    animation-duration: 28s;
+  }
+}
+
+.particles {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+.particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: rgba($color-accent, 0.08);
+  border-radius: 50%;
+  animation: particleFloat 20s infinite linear;
+  
+  @for $i from 1 through 12 {
+    &:nth-child(#{$i}) {
+      left: random(100) + vw;
+      top: random(100) + vh;
+      animation-delay: random(20) + s;
+      animation-duration: random(20) + 10 + s;
+    }
+  }
+}
+
+/* --- HEADER --- */
+.page-header {
+  margin-bottom: 2rem;
+  position: relative;
+  z-index: 2;
+  
+  h1 {
+    font-size: 2.2rem;
+    color: $color-text-main;
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, $color-text-main, lighten($color-text-main, 20%));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  p {
+    color: $color-text-muted;
+    font-size: 1.1rem;
+    font-weight: 500;
+  }
+}
+
+/* --- LOADING & PLACEHOLDER STATES --- */
+.placeholder-box {
+  @include glass-effect;
+  padding: 3rem 2rem;
+  border-radius: 16px;
+  text-align: center;
+  margin: 2rem 0;
+  box-shadow: 0 8px 25px -8px rgba($color-accent, 0.1);
+  position: relative;
+  z-index: 2;
+  
+  &.loading-animation {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    
+    .loading-spinner {
+      width: 40px;
+      height: 40px;
+      border: 3px solid rgba($color-border, 0.3);
+      border-top: 3px solid $color-accent;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+  }
+  
+  &.error {
+    background: rgba($color-error, 0.05);
+    border: 1px solid rgba($color-error, 0.2);
+    color: darken($color-error, 10%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    
+    .material-icons {
+      font-size: 1.5rem;
+    }
+  }
+  
+  &.empty-state {
+    .material-icons {
+      font-size: 3rem;
+      color: $color-border;
+      margin-bottom: 1rem;
+    }
+    
+    h3 {
+      color: $color-text-main;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+    
+    p {
+      color: $color-text-muted;
+      margin: 0;
+    }
+  }
+}
+
+/* --- CARD GRID --- */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+  position: relative;
+  z-index: 2;
+}
+
+/* --- RFQ CARD --- */
+.rfq-card {
+  @include glass-effect;
+  border-radius: 16px;
+  padding: 1.5rem;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 
+    0 8px 25px -8px rgba($color-accent, 0.1),
+    0 2px 15px -5px rgba(0, 0, 0, 0.05);
+  cursor: pointer;
+
+  /* Highlight new cards */
+  &.new {
+    border-left: 4px solid $color-accent;
+    background: rgba($color-hover, 0.3);
+    
+    .card-glow {
+      opacity: 1;
+      animation: cardGlow 2s ease-in-out infinite;
+    }
+  }
+
+  &:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 
+      0 20px 40px -12px rgba($color-accent, 0.2),
+      0 8px 25px -8px rgba(0, 0, 0, 0.1);
+    
+    .btn-action:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba($color-accent, 0.3);
+    }
+  }
+
+  .card-glow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba($color-accent, 0.1) 0%, transparent 50%);
+    opacity: 0;
+    z-index: 1;
+  }
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+  position: relative;
+  z-index: 2;
+  
+  .rfq-num {
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: $color-text-main;
+  }
+}
+
+.badges {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.badge {
+  padding: 0.4rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  @include smooth-transition;
+  
+  .material-icons {
+    font-size: 0.9rem;
+  }
+  
+  &.new {
+    background: rgba($color-accent, 0.15);
+    color: darken($color-accent, 20%);
+    
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      background: $color-accent;
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+  }
+  
+  &.bidded {
+    background: rgba($color-success, 0.15);
+    color: darken($color-success, 20%);
+  }
+  
+  &.pending {
+    background: rgba($color-warning, 0.15);
+    color: darken($color-warning, 20%);
+  }
+}
+
+.card-body {
+  position: relative;
+  z-index: 2;
+  
+  p {
+    color: $color-text-main;
+    margin-bottom: 1rem;
+    line-height: 1.5;
+  }
+  
+  .expiry {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: $color-text-muted;
+    font-size: 0.9rem;
+    
+    .material-icons {
+      font-size: 1rem;
+    }
+    
+    strong {
+      color: $color-text-main;
+    }
+  }
+}
+
+.card-footer {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba($color-border, 0.3);
+  text-align: right;
+  position: relative;
+  z-index: 2;
+}
+
+.btn-action {
+  background: linear-gradient(135deg, $color-accent, darken($color-accent, 8%));
+  color: $color-text-main;
+  padding: 0.75rem 1.5rem;
+  border-radius: 10px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  @include smooth-transition;
+  position: relative;
+  overflow: hidden;
+  
+  &:disabled {
+    background: $color-border;
+    color: $color-text-muted;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+  }
+}
+
+.btn-content {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  position: relative;
+  z-index: 2;
+}
+
+.btn-arrow {
+  @include smooth-transition;
+  font-weight: 700;
+}
+
+.btn-action:hover:not(:disabled) .btn-arrow {
+  transform: translateX(3px);
+}
+
+.btn-shine {
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.3),
+    transparent
+  );
+  @include smooth-transition;
+}
+
+.btn-action:hover:not(:disabled) .btn-shine {
+  left: 100%;
+}
+
+/* --- MODAL STYLES --- */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+  @include flex-center;
+  padding: 1rem;
+}
+
+.modal-content {
+  @include glass-effect;
+  width: 100%;
+  max-width: 500px;
+  max-height: 90vh;
+  border-radius: 20px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-header {
+  padding: 1.5rem 2rem;
+  border-bottom: 1px solid rgba($color-border, 0.3);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba($color-hover, 0.3);
+  
+  h2 {
+    margin: 0;
+    color: $color-text-main;
+    font-size: 1.5rem;
+    font-weight: 700;
+  }
+  
+  .close-btn {
+    background: none;
+    border: none;
+    color: $color-text-muted;
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 6px;
+    @include smooth-transition;
+    
+    &:hover {
+      background: rgba($color-error, 0.1);
+      color: $color-error;
+    }
+  }
+}
+
+.modal-form {
+  padding: 2rem;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.input-group {
+  margin-bottom: 1.5rem;
+  
+  label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: $color-text-main;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  
+  .input-wrapper {
+    position: relative;
+    
+    .material-icons {
+      position: absolute;
+      left: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: $color-border;
+      @include smooth-transition;
+    }
+    
+    input, textarea {
+      width: 100%;
+      padding: 1rem 1rem 1rem 3rem;
+      border: 2px solid rgba($color-border, 0.5);
+      border-radius: 10px;
+      background: rgba($color-bg, 0.8);
+      font-family: inherit;
+      color: $color-text-main;
+      @include smooth-transition;
+      
+      &:focus {
+        outline: none;
+        border-color: $color-accent;
+        background: $color-card-bg;
+        box-shadow: 0 0 0 3px rgba($color-accent, 0.1);
+        
+        & ~ .material-icons {
+          color: $color-accent;
+        }
+      }
+      
+      &::placeholder {
+        color: lighten($color-text-muted, 20%);
+      }
+    }
+    
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+  }
+}
+
+.modal-messages {
+  margin: 1.5rem 0;
+}
+
+.message {
+  padding: 1rem;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-weight: 500;
+  
+  &.success {
+    background: rgba($color-success, 0.1);
+    color: darken($color-success, 20%);
+    border: 1px solid rgba($color-success, 0.2);
+  }
+  
+  &.error {
+    background: rgba($color-error, 0.1);
+    color: darken($color-error, 20%);
+    border: 1px solid rgba($color-error, 0.2);
+  }
+}
+
+.button-group {
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+  margin-top: 2rem;
+}
+
+.btn-cancel, .btn-submit {
+  padding: 0.75rem 1.5rem;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  @include smooth-transition;
+}
+
+.btn-cancel {
+  background: rgba($color-border, 0.5);
+  color: $color-text-muted;
+  border: 1px solid $color-border;
+  
+  &:hover {
+    background: $color-border;
+    color: $color-text-main;
+  }
+}
+
+.btn-submit {
+  background: linear-gradient(135deg, $color-accent, darken($color-accent, 8%));
+  color: $color-text-main;
+  border: none;
+  position: relative;
+  overflow: hidden;
+  
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba($color-accent, 0.3);
+  }
+  
+  &:disabled {
+    background: $color-border;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+/* --- ANIMATIONS --- */
+@keyframes floatShape {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  33% {
+    transform: translateY(-15px) rotate(120deg);
+  }
+  66% {
+    transform: translateY(8px) rotate(240deg);
+  }
+}
+
+@keyframes particleFloat {
+  0%, 100% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.6;
+  }
+  90% {
+    opacity: 0.6;
+  }
+  50% {
+    transform: translate(random(80) - 40 + px, random(80) - 40 + px);
+  }
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes cardGlow {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.7; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from { 
+    opacity: 0;
+    transform: scale(0.9) translateY(20px);
+  }
+  to { 
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+/* Animation Classes */
+.fade-in {
+  animation: fadeIn 0.6s ease-out forwards;
+  opacity: 0;
+}
+
+.scale-in {
+  animation: scaleIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.stagger-item {
+  animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  opacity: 0;
+}
+
+.shake {
+  animation: shake 0.5s ease-in-out;
+}
+
+.pulse {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* --- RESPONSIVE DESIGN --- */
+@media (max-width: 768px) {
+  .dashboard-container {
+    padding: 1.5rem 1rem;
+  }
+  
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .page-header h1 {
+    font-size: 1.8rem;
+  }
+  
+  .modal-content {
+    margin: 1rem;
+  }
+  
+  .modal-header {
+    padding: 1.25rem 1.5rem;
+  }
+  
+  .modal-form {
+    padding: 1.5rem;
+  }
+  
+  .button-group {
+    flex-direction: column;
+  }
+  
+  .shape {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .card-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  
+  .badges {
+    align-self: flex-start;
+  }
+}

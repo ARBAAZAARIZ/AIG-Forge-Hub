@@ -1,0 +1,22 @@
+/* This is the file: src/styles.scss */
+
+/* 1. The "CSS Reset" (Corrected) */
+html, body {
+  margin: 0;  /* Removes the 8px browser margin */
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  /* We have REMOVED "overflow: hidden;" */
+}
+
+/* 2. Set the global font for the whole app */
+body {
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  /* We add this to prevent a "white flash" on some browsers */
+  background-color: #f3f4f6;
+}
+
+/* 3. A helper rule for clean box-sizing */
+* {
+  box-sizing: border-box;
+}

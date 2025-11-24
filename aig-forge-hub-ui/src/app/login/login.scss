@@ -1,0 +1,669 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap');
+
+/* --- COLOR VARIABLES --- */
+$bg-primary: #F9F8F6;
+$bg-secondary: #EFE9E3;
+$border-color: #D9CFC7;
+$accent-primary: #C9B59C;
+$text-dark: #2c2c2c;
+$text-muted: #6B7280;
+$danger: #EF4444;
+
+/* --- MIXINS --- */
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin smooth-transition {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@mixin glass-effect {
+  background: rgba($bg-primary, 0.85);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba($border-color, 0.3);
+  box-shadow: 
+    0 25px 50px rgba(0, 0, 0, 0.08),
+    0 0 0 1px rgba(255, 255, 255, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+:host {
+  display: block;
+  font-family: 'Outfit', sans-serif;
+}
+
+.login-page {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, $bg-primary 0%, $bg-secondary 50%, lighten($bg-secondary, 2%) 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+/* --- ENHANCED BACKGROUND STRIPS --- */
+.background-strips {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.strip {
+  position: absolute;
+  width: 400px; /* Increased width for thicker strips */
+  height: 120%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba($accent-primary, 0.15),
+    rgba($border-color, 0.1),
+    rgba($bg-secondary, 0.08),
+    transparent
+  );
+  transform: rotate(25deg);
+  animation: stripMove 20s linear infinite;
+  filter: blur(12px); /* Increased blur effect */
+  
+  &.strip-1 {
+    left: -20%;
+    animation-delay: 0s;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba($accent-primary, 0.12),
+      rgba($border-color, 0.08),
+      transparent
+    );
+  }
+  
+  &.strip-2 {
+    left: 10%;
+    animation-delay: -4s;
+    animation-duration: 25s;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba($border-color, 0.1),
+      rgba($accent-primary, 0.08),
+      transparent
+    );
+  }
+  
+  &.strip-3 {
+    left: 40%;
+    animation-delay: -8s;
+    animation-duration: 30s;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba($bg-secondary, 0.15),
+      rgba($accent-primary, 0.1),
+      transparent
+    );
+  }
+  
+  &.strip-4 {
+    left: 70%;
+    animation-delay: -12s;
+    animation-duration: 22s;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba($accent-primary, 0.1),
+      rgba($border-color, 0.12),
+      transparent
+    );
+  }
+  
+  &.strip-5 {
+    left: 100%;
+    animation-delay: -16s;
+    animation-duration: 28s;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba($border-color, 0.08),
+      rgba($accent-primary, 0.15),
+      transparent
+    );
+  }
+  
+  &.strip-6 {
+    left: 130%;
+    animation-delay: -20s;
+    animation-duration: 32s;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba($accent-primary, 0.08),
+      rgba($bg-secondary, 0.12),
+      transparent
+    );
+  }
+}
+
+.blur-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba($bg-primary, 0.4) 0%,
+    rgba($bg-secondary, 0.6) 100%
+  );
+  backdrop-filter: blur(20px);
+}
+
+/* --- ENHANCED SPINNING TECH BACKGROUND - LARGER AND MORE SPINNERS --- */
+.tech-background {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 1500px; /* Increased container size */
+  height: 1500px;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.5; /* Slightly more visible */
+}
+
+.ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1px solid transparent;
+}
+
+/* Ring 1: Extra Large, Very Slow */
+.ring-1 {
+  width: 1400px; /* Much larger */
+  height: 1400px;
+  border: 4px dashed rgba($accent-primary, 0.2);
+  animation: spin 120s linear infinite;
+  filter: blur(2px);
+}
+
+/* Ring 2: Large, Slow */
+.ring-2 {
+  width: 1200px;
+  height: 1200px;
+  border: 3px solid rgba($border-color, 0.25);
+  border-top-color: transparent;
+  border-right-color: transparent;
+  animation: spin-reverse 80s linear infinite;
+  filter: blur(1.5px);
+}
+
+/* Ring 3: Medium, Medium Speed */
+.ring-3 {
+  width: 900px;
+  height: 900px;
+  border-top: 4px solid rgba($accent-primary, 0.3);
+  border-bottom: 4px solid rgba($accent-primary, 0.3);
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  animation: spin 60s linear infinite;
+  filter: blur(1px);
+}
+
+/* Ring 4: New Medium-Small, Fast */
+.ring-4 {
+  width: 650px;
+  height: 650px;
+  border: 3px dotted rgba($border-color, 0.4);
+  animation: spin-reverse 40s linear infinite;
+  filter: blur(0.8px);
+}
+
+/* Ring 5: New Small, Very Fast */
+.ring-5 {
+  width: 450px;
+  height: 450px;
+  border: 2px solid rgba($accent-primary, 0.5);
+  border-bottom-color: transparent;
+  border-left-color: transparent;
+  animation: spin 25s linear infinite;
+  filter: blur(0.5px);
+}
+
+/* Enhanced Core Glow */
+.core-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 500px; /* Larger core */
+  height: 500px;
+  background: radial-gradient(
+    circle, 
+    rgba($accent-primary, 0.2) 0%, 
+    rgba($bg-secondary, 0.15) 30%,
+    rgba($border-color, 0.1) 50%,
+    transparent 70%
+  );
+  animation: pulse 8s ease-in-out infinite;
+  filter: blur(15px);
+}
+
+/* Additional floating elements */
+.floating-elements {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+.floating-element {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba($accent-primary, 0.1);
+  animation: floatElement 20s infinite ease-in-out;
+  
+  &:nth-child(1) {
+    width: 100px;
+    height: 100px;
+    top: 20%;
+    left: 10%;
+    animation-delay: 0s;
+  }
+  
+  &:nth-child(2) {
+    width: 150px;
+    height: 150px;
+    top: 70%;
+    left: 80%;
+    animation-delay: -5s;
+    animation-duration: 25s;
+  }
+  
+  &:nth-child(3) {
+    width: 80px;
+    height: 80px;
+    top: 40%;
+    left: 85%;
+    animation-delay: -10s;
+    animation-duration: 30s;
+  }
+}
+
+/* --- LOGIN CARD --- */
+.login-card {
+  position: relative;
+  z-index: 2;
+  @include glass-effect;
+  width: 100%;
+  max-width: 420px;
+  padding: 3rem 2.5rem;
+  border-radius: 24px;
+  margin: 1rem;
+}
+
+.card-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+
+  .logo-wrapper {
+    width: 80px; /* Slightly larger */
+    height: 80px;
+    background: linear-gradient(135deg, $accent-primary, darken($accent-primary, 12%));
+    color: $bg-primary;
+    border-radius: 20px;
+    @include flex-center;
+    margin: 0 auto 1.5rem;
+    font-weight: 700;
+    font-size: 1.6rem;
+    box-shadow: 
+      0 15px 30px rgba($accent-primary, 0.4),
+      inset 0 2px 4px rgba(255, 255, 255, 0.3);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .logo-wrapper::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+      45deg,
+      transparent,
+      rgba(255, 255, 255, 0.3),
+      transparent
+    );
+    transform: rotate(45deg);
+    animation: shine 3s infinite;
+  }
+
+  .title {
+    font-size: 2.1rem;
+    color: $text-dark;
+    font-weight: 700;
+    margin: 0 0 0.5rem;
+    letter-spacing: -0.5px;
+  }
+
+  .subtitle {
+    color: $text-muted;
+    font-size: 1.05rem;
+    margin: 0;
+    font-weight: 500;
+  }
+}
+
+/* --- INPUTS --- */
+.input-group {
+  margin-bottom: 1.5rem;
+
+  label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: $text-dark;
+    margin-bottom: 0.5rem;
+    margin-left: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .input-wrapper {
+    position: relative;
+    
+    .icon {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: $border-color;
+      font-size: 1.2rem;
+      @include smooth-transition;
+      z-index: 2;
+    }
+
+    input {
+      width: 100%;
+      padding: 1rem 1rem 1rem 3rem;
+      border: 2px solid rgba($border-color, 0.5);
+      background: rgba($bg-primary, 0.8);
+      border-radius: 12px;
+      font-size: 1rem;
+      font-family: inherit;
+      color: $text-dark;
+      @include smooth-transition;
+      position: relative;
+      z-index: 1;
+
+      &::placeholder { 
+        color: lighten($text-muted, 20%);
+      }
+
+      &:focus {
+        outline: none;
+        border-color: $accent-primary;
+        background: $bg-primary;
+        box-shadow: 
+          0 0 0 4px rgba($accent-primary, 0.15),
+          0 8px 20px rgba(0, 0, 0, 0.08);
+        transform: translateY(-1px);
+        
+        & ~ .icon { 
+          color: $accent-primary;
+          transform: translateY(-50%) scale(1.1);
+        }
+      }
+
+      &:hover {
+        border-color: $border-color;
+        background: $bg-primary;
+      }
+    }
+  }
+}
+
+/* --- BUTTON --- */
+.btn-submit {
+  width: 100%;
+  padding: 1rem 2rem;
+  background: linear-gradient(135deg, $accent-primary, darken($accent-primary, 8%));
+  color: $text-dark;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 1rem;
+  @include smooth-transition;
+  position: relative;
+  overflow: hidden;
+
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 
+      0 15px 30px rgba($accent-primary, 0.4),
+      0 6px 12px rgba(0, 0, 0, 0.15);
+  }
+  
+  &:active:not(:disabled) { 
+    transform: translateY(0); 
+  }
+
+  &:disabled {
+    background: $border-color;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+.btn-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  position: relative;
+  z-index: 2;
+}
+
+.btn-arrow {
+  @include smooth-transition;
+  font-weight: 700;
+}
+
+.btn-submit:hover:not(:disabled) .btn-arrow {
+  transform: translateX(3px);
+}
+
+.btn-shine {
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.4),
+    transparent
+  );
+  @include smooth-transition;
+}
+
+.btn-submit:hover:not(:disabled) .btn-shine {
+  left: 100%;
+}
+
+/* --- ERROR BOX --- */
+.error-box {
+  margin-top: 1.5rem;
+  background: rgba($danger, 0.08);
+  border: 1px solid rgba($danger, 0.2);
+  color: darken($danger, 10%);
+  padding: 1rem;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-weight: 500;
+  backdrop-filter: blur(10px);
+  
+  .material-icons { 
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+}
+
+/* --- FOOTER --- */
+.footer-text {
+  margin-top: 2rem;
+  color: $text-muted;
+  font-size: 0.8rem;
+  position: relative;
+  z-index: 2;
+  opacity: 0.8;
+  text-align: center;
+}
+
+/* --- ENHANCED ANIMATIONS --- */
+@keyframes stripMove {
+  0% {
+    transform: rotate(25deg) translateY(-100px);
+  }
+  100% {
+    transform: rotate(25deg) translateY(100px);
+  }
+}
+
+@keyframes spin {
+  0% { transform: translate(-50%, -50%) rotate(0deg); }
+  100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@keyframes spin-reverse {
+  0% { transform: translate(-50%, -50%) rotate(360deg); }
+  100% { transform: translate(-50%, -50%) rotate(0deg); }
+}
+
+@keyframes pulse {
+  0%, 100% { 
+    opacity: 0.4; 
+    transform: translate(-50%, -50%) scale(1); 
+  }
+  50% { 
+    opacity: 0.7; 
+    transform: translate(-50%, -50%) scale(1.1); 
+  }
+}
+
+@keyframes shine {
+  0% { transform: translateX(-100%) rotate(45deg); }
+  100% { transform: translateX(100%) rotate(45deg); }
+}
+
+@keyframes floatElement {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0.3;
+  }
+  25% {
+    transform: translateY(-20px) rotate(90deg);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translateY(0) rotate(180deg);
+    opacity: 0.3;
+  }
+  75% {
+    transform: translateY(20px) rotate(270deg);
+    opacity: 0.5;
+  }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+@keyframes fadeInUp {
+  to { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
+}
+
+.shake {
+  animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+}
+
+@keyframes shake {
+  10%, 90% { transform: translate3d(-1px, 0, 0); }
+  20%, 80% { transform: translate3d(2px, 0, 0); }
+  30%, 50%, 70% { transform: translate3d(-3px, 0, 0); }
+  40%, 60% { transform: translate3d(3px, 0, 0); }
+}
+
+/* --- RESPONSIVE DESIGN --- */
+@media (max-width: 768px) {
+  .login-page {
+    padding: 1rem;
+  }
+  
+  .login-card {
+    padding: 2.5rem 2rem;
+    margin: 0.5rem;
+  }
+  
+  .title {
+    font-size: 1.8rem;
+  }
+  
+  .logo-wrapper {
+    width: 70px;
+    height: 70px;
+    
+    .logo-text {
+      font-size: 1.4rem;
+    }
+  }
+  
+  .tech-background {
+    width: 1200px;
+    height: 1200px;
+  }
+  
+  .ring-1 { width: 1100px; height: 1100px; }
+  .ring-2 { width: 900px; height: 900px; }
+  .ring-3 { width: 700px; height: 700px; }
+  .ring-4 { width: 500px; height: 500px; }
+  .ring-5 { width: 350px; height: 350px; }
+  
+  .strip {
+    width: 300px;
+    filter: blur(15px);
+  }
+}
+
+@media (max-width: 480px) {
+  .tech-background {
+    display: none; /* Hide on very small screens for performance */
+  }
+  
+  .strip {
+    width: 250px;
+  }
+}

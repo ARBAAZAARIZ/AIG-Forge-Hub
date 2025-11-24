@@ -1,0 +1,509 @@
+/* This is the file: src/app/admin-dashboard/admin-dashboard.component.scss */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap');
+
+/* --- YOUR PALETTE --- */
+$color-bg: #F9F8F6;
+$color-card-bg: #FFFFFF;
+$color-hover: #EFE9E3;
+$color-border: #D9CFC7;
+$color-accent: #C9B59C;
+$color-text-main: #2c2c2c;
+$color-text-muted: #888888;
+
+.dashboard-container {
+  padding: 3rem;
+  max-width: 1600px;
+  margin: 0 auto;
+  font-family: 'Outfit', sans-serif;
+  background: linear-gradient(135deg, $color-bg 0%, lighten($color-hover, 2%) 100%);
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+/* --- ANIMATED BACKGROUND --- */
+.background-animation {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.floating-shapes {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+.shape {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba($color-accent, 0.03);
+  border: 1px solid rgba($color-accent, 0.05);
+  animation: floatShape 25s infinite ease-in-out;
+  
+  &.shape-1 {
+    width: 200px;
+    height: 200px;
+    top: 10%;
+    left: 5%;
+    animation-delay: 0s;
+  }
+  
+  &.shape-2 {
+    width: 150px;
+    height: 150px;
+    top: 70%;
+    left: 80%;
+    animation-delay: -8s;
+    animation-duration: 30s;
+  }
+  
+  &.shape-3 {
+    width: 120px;
+    height: 120px;
+    top: 30%;
+    left: 85%;
+    animation-delay: -15s;
+    animation-duration: 35s;
+  }
+  
+  &.shape-4 {
+    width: 180px;
+    height: 180px;
+    top: 80%;
+    left: 10%;
+    animation-delay: -20s;
+    animation-duration: 28s;
+  }
+}
+
+.particles {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+.particle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: rgba($color-accent, 0.1);
+  border-radius: 50%;
+  animation: particleFloat 20s infinite linear;
+  
+  @for $i from 1 through 15 {
+    &:nth-child(#{$i}) {
+      left: random(100) + vw;
+      top: random(100) + vh;
+      animation-delay: random(20) + s;
+      animation-duration: random(20) + 10 + s;
+    }
+  }
+}
+
+/* --- WELCOME HEADER --- */
+.welcome-section {
+  margin-bottom: 3rem;
+  position: relative;
+  z-index: 2;
+  
+  h1 { 
+    font-size: 2.8rem; 
+    color: $color-text-main; 
+    margin-bottom: 0.5rem; 
+    font-weight: 800; 
+    letter-spacing: -1.5px;
+    background: linear-gradient(135deg, $color-text-main, lighten($color-text-main, 20%));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  p { 
+    color: $color-text-muted; 
+    font-size: 1.2rem; 
+    font-weight: 500;
+    animation: textGlow 3s ease-in-out infinite;
+  }
+}
+
+/* --- ENHANCED LOADING SPINNER --- */
+.loading-container {
+  text-align: center;
+  padding: 4rem;
+  color: $color-accent;
+  position: relative;
+  z-index: 2;
+  
+  .spinner-wrapper {
+    position: relative;
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 1.5rem;
+  }
+  
+  .spinner {
+    width: 100%;
+    height: 100%;
+    border: 3px solid rgba($color-hover, 0.3);
+    border-top: 3px solid $color-accent;
+    border-radius: 50%;
+    animation: spin 1.5s linear infinite;
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+  
+  .spinner-ring {
+    width: 80px;
+    height: 80px;
+    border: 2px dashed rgba($color-accent, 0.2);
+    border-radius: 50%;
+    animation: spinReverse 3s linear infinite;
+    position: absolute;
+    top: -10px;
+    left: -10px;
+  }
+}
+
+/* --- ENHANCED GRID LAYOUT --- */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  position: relative;
+  z-index: 2;
+}
+
+/* --- ENHANCED STAT CARD DESIGN --- */
+.stat-card {
+  background: rgba($color-card-bg, 0.9);
+  border-radius: 20px;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 
+    0 8px 25px -8px rgba($color-accent, 0.15),
+    0 2px 15px -5px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba($color-border, 0.3);
+
+  &:hover {
+    transform: translateY(-12px) scale(1.02);
+    box-shadow: 
+      0 25px 50px -12px rgba($color-accent, 0.25),
+      0 8px 25px -8px rgba(0, 0, 0, 0.15);
+    border-color: rgba($color-accent, 0.4);
+    
+    .icon-box {
+      transform: scale(1.15) rotate(8deg);
+      
+      .icon-pulse {
+        opacity: 1;
+        transform: scale(1.8);
+      }
+    }
+    
+    .hover-effect {
+      opacity: 1;
+      transform: scale(1);
+    }
+    
+    .progress-wave {
+      animation: waveMove 1.5s ease-in-out;
+    }
+    
+    .number {
+      background: linear-gradient(135deg, $color-text-main, $color-accent);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+  }
+
+  .card-inner {
+    padding: 2.5rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Enhanced Icon Styling */
+  .icon-box {
+    width: 70px;
+    height: 70px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    
+    .material-icons {
+      font-size: 32px;
+      position: relative;
+      z-index: 2;
+    }
+    
+    .icon-pulse {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 16px;
+      opacity: 0;
+      transition: all 0.5s ease;
+    }
+
+    /* Theme Colors using your palette */
+    &.vendor-theme {
+      background: rgba($color-hover, 0.8);
+      color: darken($color-accent, 15%);
+      .icon-pulse { background: rgba($color-hover, 0.4); }
+    }
+    &.active-theme {
+      background: rgba($color-accent, 0.15);
+      color: $color-accent;
+      .icon-pulse { background: rgba($color-accent, 0.3); }
+    }
+    &.total-theme {
+      background: rgba($color-border, 0.3);
+      color: darken($color-border, 30%);
+      .icon-pulse { background: rgba($color-border, 0.2); }
+    }
+    &.team-theme {
+      background: rgba($color-accent, 0.1);
+      color: darken($color-accent, 10%);
+      .icon-pulse { background: rgba($color-accent, 0.2); }
+    }
+  }
+
+  .info {
+    flex: 1;
+    position: relative;
+    
+    h3 {
+      margin: 0;
+      font-size: 0.9rem;
+      color: $color-text-muted;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .number {
+      display: block;
+      font-size: 3rem;
+      font-weight: 800;
+      color: $color-text-main;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+      transition: all 0.3s ease;
+    }
+    
+    .progress-wave {
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, $color-accent, transparent);
+      opacity: 0;
+      transform: scaleX(0);
+    }
+  }
+  
+  /* Enhanced Decoration */
+  .decoration {
+    position: absolute;
+    right: -30px;
+    bottom: -30px;
+    width: 120px;
+    height: 120px;
+    background: radial-gradient(circle, rgba($color-accent, 0.1) 0%, transparent 70%);
+    border-radius: 50%;
+    z-index: 1;
+    animation: decorationPulse 4s ease-in-out infinite;
+  }
+  
+  /* Hover Effect Overlay */
+  .hover-effect {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, rgba($color-accent, 0.05) 0%, transparent 70%);
+    opacity: 0;
+    transform: scale(0.8);
+    transition: all 0.5s ease;
+    z-index: 1;
+  }
+}
+
+/* --- ENHANCED ANIMATIONS --- */
+
+/* 1. Floating Shapes */
+@keyframes floatShape {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  33% {
+    transform: translateY(-20px) rotate(120deg);
+  }
+  66% {
+    transform: translateY(10px) rotate(240deg);
+  }
+}
+
+/* 2. Particle Animation */
+@keyframes particleFloat {
+  0%, 100% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.6;
+  }
+  90% {
+    opacity: 0.6;
+  }
+  50% {
+    transform: translate(random(100) - 50 + px, random(100) - 50 + px);
+  }
+}
+
+/* 3. Enhanced Spinner */
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes spinReverse {
+  0% { transform: rotate(360deg); }
+  100% { transform: rotate(0deg); }
+}
+
+/* 4. Text Glow */
+@keyframes textGlow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.8; }
+}
+
+/* 5. Decoration Pulse */
+@keyframes decorationPulse {
+  0%, 100% { 
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% { 
+    opacity: 0.6;
+    transform: scale(1.1);
+  }
+}
+
+/* 6. Wave Animation */
+@keyframes waveMove {
+  0% {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+}
+
+/* 7. Staggered Animations */
+.fade-in {
+  animation: fadeIn 0.8s ease-out forwards;
+  opacity: 0;
+}
+
+.stagger-item {
+  opacity: 0;
+  animation: slideUpBounce 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.2s; }
+.delay-3 { animation-delay: 0.3s; }
+.delay-4 { animation-delay: 0.4s; }
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUpBounce {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.9);
+  }
+  50% {
+    transform: translateY(-10px) scale(1.02);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* --- RESPONSIVE DESIGN --- */
+@media (max-width: 768px) {
+  .dashboard-container {
+    padding: 2rem 1.5rem;
+  }
+  
+  .welcome-section {
+    h1 {
+      font-size: 2.2rem;
+    }
+    
+    p {
+      font-size: 1.1rem;
+    }
+  }
+  
+  .stats-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  
+  .stat-card .card-inner {
+    padding: 2rem 1.5rem;
+  }
+  
+  .shape {
+    display: none; /* Hide background shapes on mobile for performance */
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard-container {
+    padding: 1.5rem 1rem;
+  }
+  
+  .stat-card .card-inner {
+    flex-direction: column;
+    text-align: center;
+    gap: 1rem;
+  }
+  
+  .info .number {
+    font-size: 2.5rem;
+  }
+}

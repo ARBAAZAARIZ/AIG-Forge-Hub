@@ -1,0 +1,197 @@
+<!-- This is the file: src/app/rfq-management/rfq-management.html -->
+
+<div class="page-container">
+
+  <!-- 1. Header with Fade In -->
+  <div class="page-header fade-in">
+    <div class="header-content">
+      <h1>RFQ Management</h1>
+      <p class="subtitle">Manage your procurement requests and track status.</p>
+    </div>
+    <button class="add-btn" (click)="openCreateModal()">
+      <span class="material-icons">add</span> Create New RFQ
+    </button>
+  </div>
+
+  <!-- 2. Loading State -->
+  <div *ngIf="isLoadingList" class="loading-state fade-in">
+    <div class="spinner"></div>
+    <p>Retrieving data...</p>
+  </div>
+
+  <!-- 3. Error State -->
+  <div *ngIf="listError && !isLoadingList" class="state-box error fade-in">
+    <span class="material-icons">error_outline</span>
+    <p>{{ listError }}</p>
+  </div>
+
+  <!-- 4. The RFQ List -->
+  <div *ngIf="!isLoadingList && !listError" class="rfq-list-container">
+    
+    <!-- 
+       The [style.--i]="i" lets us stagger the animations via CSS 
+    -->
+    <div *ngFor="let rfq of rfqList; let i = index" 
+         class="rfq-card slide-up" 
+         [style.--i]="i">
+      
+      <!-- Status Stripe -->
+      <div class="status-stripe" [ngClass]="rfq.status"></div>
+      
+      <div class="card-content">
+        <div class="card-top">
+          <div class="id-group">
+            <span class="rfq-id">{{ rfq.rfqNumber }}</span>
+            <span class="status-badge" [ngClass]="rfq.status">{{ rfq.status }}</span>
+          </div>
+          <div class="date-group">
+             <span class="label">Expires:</span>
+             <span class="value">{{ rfq.bidExpiryDate }}</span>
+          </div>
+        </div>
+        
+        <div class="card-mid">
+          <p class="description">{{ rfq.description }}</p>
+        </div>
+        
+        <div class="card-bottom">
+          <div class="stats">
+            <div class="stat-pill">
+              <span class="material-icons">inventory_2</span>
+              <span>{{ rfq.totalProducts }} Products</span>
+            </div>
+            <div class="stat-pill">
+              <span class="material-icons">group</span>
+              <span>{{ rfq.totalVendors }} Vendors</span>
+            </div>
+          </div>
+          
+          <button class="btn-view" (click)="viewDetails(rfq)">
+            <span>View Details</span>
+            <span class="material-icons arrow">arrow_forward</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Empty State -->
+    <div *ngIf="rfqList.length === 0" class="state-box empty fade-in">
+      <span class="material-icons">folder_open</span>
+      <p>No RFQs found. Create one to get started.</p>
+    </div>
+  </div>
+
+</div>
+
+
+<!-- 5. THE CREATE MODAL -->
+<div *ngIf="isModalOpen" class="modal-overlay fade-in" (click)="closeModal()">
+  <!-- Stop propagation to prevent closing when clicking inside the form -->
+  <div class="modal-content scale-in" (click)="$event.stopPropagation()">
+    
+    <div class="modal-header">
+      <div>
+        <h2>Create Request</h2>
+        <p>Fill in the details to broadcast a new RFQ.</p>
+      </div>
+      <button class="close-icon" (click)="closeModal()">
+        <span class="material-icons">close</span>
+      </button>
+    </div>
+
+    <form (ngSubmit)="onRfqSubmit()" #rfqForm="ngForm" class="modal-form">
+      
+      <!-- Section 1: Details -->
+      <div class="form-section">
+        <h3><span class="step">1</span> Header Details</h3>
+        <div class="input-grid">
+          <div class="input-group full-width">
+            <label>Description / Title</label>
+            <textarea name="desc" rows="2" [(ngModel)]="rfqHeaderModel.description" required placeholder="e.g. Procurement of IT Equipment for Q4"></textarea>
+          </div>
+          
+          <div class="input-group">
+            <label>Delivery Location</label>
+            <input type="text" name="loc" [(ngModel)]="rfqHeaderModel.deliveryLocation" required>
+          </div>
+          
+          <div class="input-group">
+            <label>Required Delivery</label>
+            <input type="date" name="reqDate" [(ngModel)]="rfqHeaderModel.requiredDeliveryDate" required>
+          </div>
+
+          <div class="input-group">
+            <label>Bid Deadline</label>
+            <input type="date" name="expDate" [(ngModel)]="rfqHeaderModel.bidExpiryDate" required>
+          </div>
+
+          <div class="input-group">
+            <label>Factory Code</label>
+            <input type="text" name="code" [(ngModel)]="rfqHeaderModel.factoryCode">
+          </div>
+
+          <div class="input-group">
+            <label>Contact Mobile</label>
+            <input type="tel" name="mobile" [(ngModel)]="rfqHeaderModel.contactMobile" required>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 2: Products -->
+      <div class="form-section">
+        <h3><span class="step">2</span> Line Items</h3>
+        <div class="product-list">
+          <div *ngFor="let item of rfqLineItems; let i = index" class="product-row slide-in-right" [style.--i]="i">
+            <div class="p-input name">
+              <input type="text" placeholder="Product Name" [name]="'name'+i" [(ngModel)]="item.productName" required>
+            </div>
+            <div class="p-input qty">
+              <input type="number" placeholder="Qty" [name]="'qty'+i" [(ngModel)]="item.requiredQuantity" required>
+            </div>
+            <div class="p-input unit">
+              <input type="text" placeholder="Unit" [name]="'unit'+i" [(ngModel)]="item.unitOfMeasurement" required>
+            </div>
+            <button type="button" class="btn-remove" (click)="removeLineItem(i)" [disabled]="rfqLineItems.length <= 1">
+              <span class="material-icons">delete</span>
+            </button>
+          </div>
+        </div>
+        <button type="button" class="btn-add-line" (click)="addLineItem()">
+          <span class="material-icons">add</span> Add Line Item
+        </button>
+      </div>
+
+      <!-- Section 3: Vendors -->
+      <div class="form-section">
+        <h3><span class="step">3</span> Assign Vendors</h3>
+        <div class="vendor-list">
+          <div *ngIf="isLoadingVendors" class="loading-text">Loading vendors...</div>
+          <label *ngFor="let v of allVendors" class="vendor-card">
+            <input type="checkbox" [name]="'v'+v.id" [(ngModel)]="selectedVendors[v.id]">
+            <div class="v-info">
+              <span class="v-name">{{ v.fullName }}</span>
+              <span class="v-email">{{ v.email }}</span>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="modal-footer">
+        <div class="status-msg">
+          <span *ngIf="modalSuccessMessage" class="msg success"><span class="material-icons">check_circle</span> {{ modalSuccessMessage }}</span>
+          <span *ngIf="modalErrorMessage" class="msg error"><span class="material-icons">error</span> {{ modalErrorMessage }}</span>
+        </div>
+        
+        <div class="actions">
+          <button type="button" class="btn-cancel" (click)="closeModal()">Cancel</button>
+          <button type="submit" class="btn-submit" [disabled]="!rfqForm.form.valid || isSubmittingRfq">
+            <span *ngIf="!isSubmittingRfq">Publish RFQ</span>
+            <span *ngIf="isSubmittingRfq">Processing...</span>
+          </button>
+        </div>
+      </div>
+
+    </form>
+  </div>
+</div>

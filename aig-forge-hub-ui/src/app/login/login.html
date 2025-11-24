@@ -1,0 +1,88 @@
+<div class="login-page">
+  
+  <!-- Enhanced Background with Moving Strips -->
+  <div class="background-strips">
+    <div class="strip strip-1"></div>
+    <div class="strip strip-2"></div>
+    <div class="strip strip-3"></div>
+    <div class="strip strip-4"></div>
+    <div class="strip strip-5"></div>
+    <div class="strip strip-6"></div>
+    <div class="blur-overlay"></div>
+  </div>
+
+  <!-- Enhanced Spinning Tech Elements - Larger and More -->
+  <div class="tech-background">
+    <div class="ring ring-1"></div>
+    <div class="ring ring-2"></div>
+    <div class="ring ring-3"></div>
+    <div class="ring ring-4"></div>
+    <div class="ring ring-5"></div>
+    <div class="core-glow"></div>
+  </div>
+
+  <!-- Login Card -->
+  <div class="login-card fade-in-up">
+    
+    <div class="card-header">
+      <div class="logo-wrapper">
+        <span class="logo-text">AF</span>
+      </div>
+      <h2 class="title">AIG Forge HUB</h2>
+      <p class="subtitle">Secure Access Portal</p>
+    </div>
+
+    <form (ngSubmit)="onSubmit()" #loginForm="ngForm" class="login-form">
+      
+      <div class="input-group">
+        <label for="identifier">Username</label>
+        <div class="input-wrapper">
+          <span class="material-icons icon">person</span>
+          <input 
+            type="text" 
+            id="identifier" 
+            name="identifier" 
+            placeholder="Enter your username"
+            [(ngModel)]="loginModel.identifier"
+            required>
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label for="password">Password</label>
+        <div class="input-wrapper">
+          <span class="material-icons icon">lock</span>
+          <input 
+            type="password" 
+            id="password" 
+            name="password"
+            placeholder="Enter your password"
+            [(ngModel)]="loginModel.password"
+            required>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-submit" [disabled]="!loginForm.form.valid || isLoading">
+        <span class="btn-content">
+          <span *ngIf="!isLoading">Access Dashboard</span>
+          <span *ngIf="isLoading">Authenticating...</span>
+          <span class="btn-arrow">→</span>
+        </span>
+        <div class="btn-shine"></div>
+      </button>
+
+    </form>
+
+    <!-- Error Message -->
+    <div *ngIf="errorResponse" class="error-box shake">
+      <span class="material-icons">warning</span>
+      <span>{{ errorResponse.error?.message || errorResponse.message || 'Access Denied' }}</span>
+    </div>
+
+  </div>
+  
+  <div class="footer-text">
+    Authorized Use Only • System Monitored
+  </div>
+
+</div>

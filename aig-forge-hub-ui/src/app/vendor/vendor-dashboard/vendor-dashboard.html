@@ -1,0 +1,155 @@
+<div class="dashboard-container">
+  
+  <!-- Animated Background -->
+  <div class="background-animation">
+    <div class="floating-shapes">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+      <div class="shape shape-4"></div>
+    </div>
+    <div class="particles">
+      <div class="particle" *ngFor="let particle of particles"></div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <div class="page-header fade-in">
+    <h1>My RFQ Inbox</h1>
+    <p>Review requests and submit your best bids.</p>
+  </div>
+
+  <!-- Loading / Error -->
+  <div *ngIf="isLoading" class="placeholder-box loading-animation">
+    <div class="loading-spinner"></div>
+    <span>Loading Inbox...</span>
+  </div>
+  
+  <div *ngIf="errorMsg" class="placeholder-box error shake">
+    <span class="material-icons">error_outline</span>
+    <span>{{ errorMsg }}</span>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="!isLoading && !errorMsg && rfqList.length === 0" class="placeholder-box empty-state fade-in">
+    <span class="material-icons">inbox</span>
+    <h3>No RFQs Assigned</h3>
+    <p>You don't have any RFQs in your inbox yet.</p>
+  </div>
+
+  <!-- RFQ List Cards -->
+  <div *ngIf="!isLoading && rfqList.length > 0" class="card-grid">
+    <div *ngFor="let rfq of rfqList; let i = index" 
+         class="rfq-card stagger-item" 
+         [class.new]="rfq.notificationStatus === 'UNSEEN'"
+         [style.animation-delay]="(i * 0.1) + 's'">
+      
+      <div class="card-glow"></div>
+      
+      <div class="card-header">
+        <span class="rfq-num">{{ rfq.rfqNumber }}</span>
+        
+        <!-- Status Badges -->
+        <div class="badges">
+          <span *ngIf="rfq.notificationStatus === 'UNSEEN'" class="badge new pulse">
+            <span class="badge-dot"></span>
+            NEW!
+          </span>
+          <span *ngIf="rfq.hasBid" class="badge bidded">
+            <span class="material-icons">check_circle</span>
+            Bid Submitted
+          </span>
+          <span *ngIf="!rfq.hasBid" class="badge pending">
+            <span class="material-icons">schedule</span>
+            Action Required
+          </span>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <p>{{ rfq.description }}</p>
+        <div class="expiry">
+          <span class="material-icons">access_time</span>
+          Bid Deadline: <strong>{{ rfq.bidExpiryDate }}</strong>
+        </div>
+      </div>
+
+      <div class="card-footer">
+        <button class="btn-action" 
+                (click)="rfq.hasBid ? viewBidDetails(rfq) : openBidModal(rfq)">
+          
+          <span class="btn-content">
+            {{ rfq.hasBid ? 'View Bid Details' : 'Place Bid' }}
+            <span class="btn-arrow">→</span>
+          </span>
+          
+          <div class="btn-shine"></div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- === BID MODAL === -->
+<div *ngIf="isModalOpen && selectedRfq" class="modal-overlay fade-in" (click)="closeModal()">
+  <div class="modal-content scale-in" (click)="$event.stopPropagation()">
+    
+    <div class="modal-header">
+      <h2>Place Bid for {{ selectedRfq.rfqNumber }}</h2>
+      <button class="close-btn" (click)="closeModal()">
+        <span class="material-icons">close</span>
+      </button>
+    </div>
+    
+    <form (ngSubmit)="onSubmitBid()" #bidForm="ngForm" class="modal-form">
+      
+      <div class="input-group">
+        <label>Your Bid Amount ($)</label>
+        <div class="input-wrapper">
+          <span class="material-icons">attach_money</span>
+          <input type="number" name="amount" [(ngModel)]="bidModel.bidAmount" required min="1" placeholder="Enter amount">
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label>Expected Delivery Date</label>
+        <div class="input-wrapper">
+          <span class="material-icons">event</span>
+          <input type="date" name="date" [(ngModel)]="bidModel.expectedDeliveryDate" required>
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label>Notes / Terms</label>
+        <div class="input-wrapper">
+          <span class="material-icons">notes</span>
+          <textarea name="notes" rows="4" [(ngModel)]="bidModel.notes" placeholder="Add any additional notes or terms..."></textarea>
+        </div>
+      </div>
+
+      <div class="modal-messages">
+        <div *ngIf="modalSuccessMsg" class="message success fade-in">
+          <span class="material-icons">check_circle</span>
+          {{ modalSuccessMsg }}
+        </div>
+        <div *ngIf="modalErrorMsg" class="message error fade-in">
+          <span class="material-icons">error</span>
+          {{ modalErrorMsg }}
+        </div>
+      </div>
+
+      <div class="button-group">
+        <button type="button" class="btn-cancel" (click)="closeModal()">Cancel</button>
+        <button type="submit" class="btn-submit" [disabled]="!bidForm.form.valid || isSubmitting">
+          <span class="btn-content">
+            {{ isSubmitting ? 'Submitting...' : 'Submit Bid' }}
+            <span class="btn-arrow">→</span>
+          </span>
+          <div class="btn-shine"></div>
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>

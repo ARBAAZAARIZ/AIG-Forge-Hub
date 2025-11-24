@@ -1,0 +1,194 @@
+/* This is the file: src/app/sidenav/sidenav.scss */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap');
+
+:host {
+  display: block;
+  height: 100vh;
+}
+
+/* --- COLOR PALETTE (ADMIN) --- */
+$color-bg: #F9F8F6;
+$color-hover: #EFE9E3;
+$color-border: #D9CFC7;
+$color-accent: #C9B59C;
+$color-text-main: #2c2c2c;
+$color-text-muted: #888888;
+
+.sidenav-container {
+  width: 260px;
+  height: 100%;
+  background-color: $color-bg;
+  border-right: 1px solid $color-border;
+  display: flex;
+  flex-direction: column;
+  font-family: 'Outfit', sans-serif; /* Modern, bold font */
+  transition: all 0.3s ease;
+  box-shadow: 4px 0 15px rgba(0,0,0,0.02); // Very subtle shadow
+}
+
+/* --- LOGO AREA --- */
+.logo-container {
+  padding: 2rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border-bottom: 1px solid transparent; // Cleaner look
+  margin-bottom: 1rem;
+
+  .logo-circle {
+    width: 45px;
+    height: 45px;
+    background: $color-accent;
+    color: white;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(201, 181, 156, 0.4);
+    
+    .initials {
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: -1px;
+    }
+  }
+
+  .app-name {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+    
+    .brand {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: $color-text-main;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .hub {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: $color-accent;
+      letter-spacing: 2px;
+      margin-top: 2px;
+    }
+  }
+}
+
+/* --- MENU ITEMS --- */
+.menu-wrapper {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 1rem;
+}
+
+.nav-section {
+  margin-bottom: 2rem;
+  
+  /* Animation for appearing */
+  &.fade-in {
+    animation: slideInLeft 0.5s ease-out forwards;
+  }
+}
+
+.section-title {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: $color-text-muted;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 0.75rem;
+  padding-left: 1rem;
+}
+
+.nav-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.nav-item a {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem 1rem;
+  border-radius: 12px;
+  font-weight: 600;
+  color: #5a5a5a;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+
+  .icon {
+    font-family: 'Material Icons', sans-serif; /* Fallback if using Material Icons */
+    font-style: normal;
+    font-size: 1.4rem;
+    color: #999;
+    transition: color 0.3s ease;
+  }
+
+  /* Hover State */
+  &:hover {
+    background-color: $color-hover;
+    color: $color-text-main;
+    transform: translateX(5px); // Slide right animation
+    
+    .icon {
+      color: $color-accent;
+    }
+  }
+
+  /* Active State (The Bold Look) */
+  &.active {
+    background-color: white; // Crisp white against the cream bg
+    color: $color-text-main;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    
+    /* The Accent Bar on the left */
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 15%;
+      height: 70%;
+      width: 4px;
+      background-color: $color-accent;
+      border-radius: 0 4px 4px 0;
+    }
+
+    .icon {
+      color: $color-accent;
+    }
+  }
+}
+
+/* --- FOOTER --- */
+.sidenav-footer {
+  padding: 1.5rem;
+  border-top: 1px solid $color-border;
+  text-align: center;
+  
+  p {
+    font-size: 0.75rem;
+    color: $color-text-muted;
+    font-weight: 500;
+  }
+}
+
+/* --- ANIMATIONS --- */
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}

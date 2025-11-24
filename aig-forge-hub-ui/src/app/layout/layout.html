@@ -1,0 +1,23 @@
+<!-- This is the file: src/app/layout/layout.component.html -->
+
+<div class="layout-container">
+
+  <!-- 1. The Sidenav (Left) -->
+  <div class="sidenav">
+    <app-sidenav></app-sidenav>
+  </div>
+
+  <!-- 2. The Main Content Area (Right) -->
+  <div class="main-content">
+
+    <!-- 2a. The Header (Top) -->
+    <app-header></app-header>
+
+    <!-- 2b. The "Dynamic Page Window" -->
+    <main class="content-window">
+      <!-- This is where /home, /rfqs, etc. will be rendered -->
+      <router-outlet></router-outlet>
+    </main>
+
+  </div>
+</div>

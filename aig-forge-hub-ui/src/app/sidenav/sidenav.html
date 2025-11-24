@@ -1,0 +1,84 @@
+<!-- This is the file: src/app/sidenav/sidenav.html -->
+
+<nav class="sidenav-container" *ngIf="currentUser$ | async as user" 
+     [ngClass]="{'admin-theme': user.role === 'ROLE_ADMIN' || user.role === 'ROLE_SUB_ADMIN', 'vendor-theme': user.role === 'ROLE_VENDOR'}">
+  
+  <!-- 1. LOGO HEADER -->
+  <div class="logo-container">
+    <div class="logo-circle">
+      <span class="initials">AF</span>
+    </div>
+    <div class="app-name">
+      <span class="brand">AIG Forge</span>
+      <span class="hub">HUB</span>
+    </div>
+  </div>
+
+  <!-- 2. MENU CONTAINER -->
+  <div class="menu-wrapper">
+
+    <!-- === ADMIN SECTION === -->
+    <section *ngIf="user.role === 'ROLE_ADMIN' || user.role === 'ROLE_SUB_ADMIN'" class="nav-section fade-in">
+      <h3 class="section-title">Main Menu</h3>
+      
+      <ul class="nav-list">
+        <li class="nav-item">
+          <a routerLink="/admin-dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+             <i class="icon">dashboard</i>
+             <span>Dashboard</span>
+          </a>
+        </li>
+        
+        <li class="nav-item">
+          <a routerLink="/rfqs" routerLinkActive="active">
+            <i class="icon">folder_special</i>
+            <span>RFQ Management</span>
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a routerLink="/users" routerLinkActive="active">
+            <i class="icon">people</i>
+            <span>User Management</span>
+          </a>
+        </li>
+      </ul>
+      
+      <h3 class="section-title">System</h3>
+      <ul class="nav-list">
+         <li class="nav-item">
+          <a>
+            <i class="icon">settings</i>
+            <span>Settings</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+
+    <!-- === VENDOR SECTION (Untouched Logic, just styled) === -->
+    <section *ngIf="user.role === 'ROLE_VENDOR'" class="nav-section fade-in">
+      <h3 class="section-title">Vendor Portal</h3>
+      <ul class="nav-list">
+        <li class="nav-item">
+          <a routerLink="/vendor-dashboard" routerLinkActive="active">
+            <i class="icon">home</i>
+            <span>Dashboard</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a routerLink="/live-bids" routerLinkActive="active">
+            <i class="icon">gavel</i>
+            <span>Live Auctions</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+  </div>
+  
+  <!-- Footer Info -->
+  <div class="sidenav-footer">
+    <p>© 2025 AIG Group</p>
+  </div>
+</nav>

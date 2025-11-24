@@ -1,0 +1,159 @@
+<div class="page-container">
+
+  <!-- 1. HEADER -->
+  <div class="page-header fade-in">
+    <div class="header-content">
+      <h1>User Management</h1>
+      <p class="subtitle">Manage system administrators, sub-admins, and vendors.</p>
+    </div>
+    <button class="add-btn" (click)="openModal()">
+      <span class="material-icons">person_add</span> Add New User
+    </button>
+  </div>
+
+  <!-- 2. LOADING STATE -->
+  <div *ngIf="isLoadingList" class="loading-state fade-in">
+    <div class="spinner"></div>
+    <p>Fetching user directory...</p>
+  </div>
+
+  <!-- 3. ERROR STATE -->
+  <div *ngIf="loadError && !isLoadingList" class="state-box error fade-in">
+    <span class="material-icons">error_outline</span>
+    <p>{{ loadError }}</p>
+  </div>
+
+  <!-- 4. USER TABLE -->
+  <div *ngIf="!isLoadingList && !loadError" class="table-container slide-up">
+    <table class="user-table">
+      <thead>
+        <tr>
+          <th>User</th>
+          <th>Role</th>
+          <th>Email</th>
+          <th>Full Name</th>
+          <th class="text-center">Status</th>
+          <th class="text-right">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let user of users; let i = index" 
+            class="user-row" 
+            [attr.data-index]="i">
+          
+          <!-- Username Column with Avatar -->
+          <td>
+            <div class="user-profile">
+              <div class="avatar-circle">{{ user.username.charAt(0) | uppercase }}</div>
+              <span class="username">{{ user.username }}</span>
+            </div>
+          </td>
+
+          <!-- Role Column -->
+          <td>
+            <span class="role-badge" [ngClass]="user.role">
+              {{ user.role.replace('ROLE_', '') }}
+            </span>
+          </td>
+
+          <!-- Email -->
+          <td class="text-muted">{{ user.email }}</td>
+
+          <!-- Full Name -->
+          <td class="text-primary">{{ user.fullName || '—' }}</td>
+
+          <!-- Status (Double Click) -->
+          <td class="text-center" (dblclick)="onStatusToggle(user)" title="Double-click to toggle status">
+            <!-- This logic correctly toggles between Active and Inactive -->
+            <div class="status-indicator" [class.active]="user.active" [class.inactive]="!user.active">
+              <span class="dot"></span>
+              {{ user.active ? 'Active' : 'Inactive' }}
+            </div>
+          </td>
+
+          <!-- Actions -->
+          <td class="text-right">
+            <button class="icon-btn edit" (click)="openModal(user)" title="Edit User">
+              <span class="material-icons">edit</span>
+            </button>
+          </td>
+        </tr>
+
+        <!-- Empty State -->
+        <tr *ngIf="users.length === 0">
+          <td colspan="6" class="empty-state">
+            <span class="material-icons">group_off</span>
+            <p>No users found.</p>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+<!-- 5. THE MODAL -->
+<div *ngIf="isModalOpen" class="modal-overlay fade-in" (click)="closeModal()">
+  <div class="modal-content scale-in" (click)="$event.stopPropagation()">
+    
+    <div class="modal-header">
+      <div>
+        <h2>{{ isEditMode ? 'Edit Profile' : 'New User' }}</h2>
+        <p>Enter the details below.</p>
+      </div>
+      <button class="close-icon" (click)="closeModal()">
+        <span class="material-icons">close</span>
+      </button>
+    </div>
+
+    <form (ngSubmit)="onUserSubmit()" #userForm="ngForm" class="modal-form">
+
+      <div class="input-grid">
+        <div class="input-group">
+          <label>Username</label>
+          <input type="text" name="username" [(ngModel)]="userModel.username" required placeholder="e.g. john.doe">
+        </div>
+
+        <div class="input-group">
+          <label>Password</label>
+          <input type="password" name="password" [(ngModel)]="userModel.password" 
+                 [placeholder]="isEditMode ? 'Leave blank to keep current' : 'Required'">
+        </div>
+
+        <div class="input-group full-width">
+          <label>Email Address</label>
+          <input type="email" name="email" [(ngModel)]="userModel.email" required placeholder="name@company.com">
+        </div>
+
+        <div class="input-group full-width">
+          <label>Full Name (As per Aadhaar)</label>
+          <input type="text" name="fullname" [(ngModel)]="userModel.fullName" placeholder="John Doe">
+        </div>
+
+        <div class="input-group full-width">
+          <label>Role Assignment</label>
+          <select name="role" [(ngModel)]="userModel.role" required>
+            <option *ngIf="currentAdminRole === 'ROLE_ADMIN'" value="ROLE_ADMIN">Administrator</option>
+            <option value="ROLE_SUB_ADMIN">Sub-Admin</option>
+            <option value="ROLE_VENDOR">Vendor</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <div class="status-msg">
+          <span *ngIf="successMessage" class="msg success">{{ successMessage }}</span>
+          <span *ngIf="errorMessage" class="msg error">{{ errorMessage }}</span>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn-cancel" (click)="closeModal()">Cancel</button>
+          <button type="submit" class="btn-submit" [disabled]="!userForm.form.valid">
+            {{ isEditMode ? 'Save Changes' : 'Create Account' }}
+          </button>
+        </div>
+      </div>
+
+    </form>
+  </div>
+</div>

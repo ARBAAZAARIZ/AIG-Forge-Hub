@@ -1,0 +1,41 @@
+/* This is the file: src/app/home/home.component.scss */
+
+h1 {
+  font-size: 1.875rem; /* 30px */
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 0.5rem;
+}
+
+p {
+  font-size: 1rem;
+  color: #4b5563;
+  margin-bottom: 2rem;
+}
+
+.widget-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.widget {
+  background: #ffffff;
+  padding: 1.5rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+
+  h3 {
+    font-size: 1rem;
+    font-weight: 500;
+    color: #6b7280;
+    margin-bottom: 0.5rem;
+  }
+
+  .stat {
+    font-size: 2.25rem; /* 36px */
+    font-weight: 700;
+    color: #111827;
+    margin: 0;
+  }
+}

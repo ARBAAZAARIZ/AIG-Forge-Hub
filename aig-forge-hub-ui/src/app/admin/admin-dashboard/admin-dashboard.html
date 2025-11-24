@@ -1,0 +1,106 @@
+<!-- This is the file: src/app/admin-dashboard/admin-dashboard.component.html -->
+
+<div class="dashboard-container">
+  
+  <!-- Animated Background Elements -->
+  <div class="background-animation">
+    <div class="floating-shapes">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+      <div class="shape shape-4"></div>
+    </div>
+    <div class="particles">
+      <div class="particle" *ngFor="let particle of particles"></div>
+    </div>
+  </div>
+
+  <!-- Header Section with Fade In -->
+  <div class="welcome-section fade-in">
+    <h1>Dashboard Overview</h1>
+    <p>Welcome back! Here is the live status of AIG Forge HUB.</p>
+  </div>
+
+  <!-- Loading Spinner -->
+  <div *ngIf="isLoading" class="loading-container fade-in">
+    <div class="spinner-wrapper">
+      <div class="spinner"></div>
+      <div class="spinner-ring"></div>
+    </div>
+    <p>Gathering insights...</p>
+  </div>
+
+  <!-- Stats Grid -->
+  <div *ngIf="stats" class="stats-grid">
+    
+    <!-- Card 1: Vendors -->
+    <div class="stat-card stagger-item delay-1">
+      <div class="card-inner">
+        <div class="icon-box vendor-theme">
+          <span class="material-icons">storefront</span>
+          <div class="icon-pulse"></div>
+        </div>
+        <div class="info">
+          <h3>Total Vendors</h3>
+          <span class="number">{{ stats.totalVendors }}</span>
+          <div class="progress-wave"></div>
+        </div>
+        <div class="decoration"></div>
+        <div class="hover-effect"></div>
+      </div>
+    </div>
+
+    <!-- Card 2: Open RFQs -->
+    <div class="stat-card stagger-item delay-2">
+      <div class="card-inner">
+        <div class="icon-box active-theme">
+          <span class="material-icons">campaign</span>
+          <div class="icon-pulse"></div>
+        </div>
+        <div class="info">
+          <h3>Active RFQs</h3>
+          <span class="number">{{ stats.openRfqs }}</span>
+          <div class="progress-wave"></div>
+        </div>
+        <div class="decoration"></div>
+        <div class="hover-effect"></div>
+      </div>
+    </div>
+
+    <!-- Card 3: Total Volume -->
+    <div class="stat-card stagger-item delay-3">
+      <div class="card-inner">
+        <div class="icon-box total-theme">
+          <span class="material-icons">inventory_2</span>
+          <div class="icon-pulse"></div>
+        </div>
+        <div class="info">
+          <h3>Total Created</h3>
+          <span class="number">{{ stats.totalRfqs }}</span>
+          <div class="progress-wave"></div>
+        </div>
+        <div class="decoration"></div>
+        <div class="hover-effect"></div>
+      </div>
+    </div>
+
+    <!-- Card 4: Team -->
+    <div class="stat-card stagger-item delay-4">
+      <div class="card-inner">
+        <div class="icon-box team-theme">
+          <span class="material-icons">admin_panel_settings</span>
+          <div class="icon-pulse"></div>
+        </div>
+        <div class="info">
+          <h3>Admin Team</h3>
+          <span class="number">{{ stats.totalAdmins }}</span>
+          <div class="progress-wave"></div>
+        </div>
+        <div class="decoration"></div>
+        <div class="hover-effect"></div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
